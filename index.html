@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海岛救助站</title>
+  <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header id="top-bar">
+      <div class="stats">
+        <div class="stat-item" title="声望">
+          <span class="stat-icon">⭐</span>
+          <span id="stat-reputation">0</span>
+        </div>
+        <div class="stat-item" title="贝壳币">
+          <span class="stat-icon">🐚</span>
+          <span id="stat-coins">100</span>
+        </div>
+        <div class="stat-item" title="第几天">
+          <span class="stat-icon">📅</span>
+          <span>第 <span id="stat-day">1</span> 天</span>
+        </div>
+        <div class="stat-item" title="天气">
+          <span class="stat-icon" id="weather-icon">☀️</span>
+          <span id="weather-text">晴天</span>
+        </div>
+      </div>
+      <div class="title">
+        <h1>🏝️ 海岛救助站</h1>
+      </div>
+      <div class="actions">
+        <button id="btn-next-day" class="btn btn-primary">下一天 ▶</button>
+      </div>
+    </header>
+
+    <nav id="scene-nav">
+      <button class="nav-btn active" data-scene="coast">
+        <span class="nav-icon">🌊</span>
+        <span class="nav-label">海岸</span>
+      </button>
+      <button class="nav-btn" data-scene="clinic">
+        <span class="nav-icon">🏥</span>
+        <span class="nav-label">诊疗室</span>
+      </button>
+      <button class="nav-btn" data-scene="warehouse">
+        <span class="nav-icon">📦</span>
+        <span class="nav-label">仓库</span>
+      </button>
+      <button class="nav-btn" data-scene="collection">
+        <span class="nav-icon">📖</span>
+        <span class="nav-label">图鉴</span>
+      </button>
+      <button class="nav-btn" data-scene="quests">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">任务</span>
+      </button>
+    </nav>
+
+    <main id="scene-container">
+    </main>
+  </div>
+
+  <div id="start-screen">
+    <div class="start-content">
+      <div class="start-title">
+        <div class="start-emoji">🏝️</div>
+        <h1>海岛救助站</h1>
+        <p>和小动物们一起开启治愈之旅吧~</p>
+      </div>
+      <div class="start-buttons">
+        <button class="btn btn-primary start-btn" onclick="Game.startNewGame()">
+          🌟 开始新游戏
+        </button>
+        <button class="btn btn-secondary start-btn" id="btn-continue" style="display: none;" onclick="Game.continueGame()">
+          📖 继续游戏
+        </button>
+      </div>
+      <div class="start-decoration">
+        <span class="float-anim" style="animation-delay: 0s;">🐢</span>
+        <span class="float-anim" style="animation-delay: 0.5s;">🐬</span>
+        <span class="float-anim" style="animation-delay: 1s;">🦭</span>
+        <span class="float-anim" style="animation-delay: 1.5s;">🐧</span>
+        <span class="float-anim" style="animation-delay: 2s;">🐙</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-content"></div>
+  </div>
+
+  <script src="src/js/data/animals.js"></script>
+  <script src="src/js/data/items.js"></script>
+  <script src="src/js/data/quests.js"></script>
+  <script src="src/js/data/events.js"></script>
+  <script src="src/js/gameState.js"></script>
+  <script src="src/js/scenes/coast.js"></script>
+  <script src="src/js/scenes/clinic.js"></script>
+  <script src="src/js/scenes/warehouse.js"></script>
+  <script src="src/js/scenes/collection.js"></script>
+  <script src="src/js/scenes/quests.js"></script>
+  <script src="src/js/ui.js"></script>
+  <script src="src/js/game.js"></script>
+  <script src="src/js/main.js"></script>
+</body>
+</html>
